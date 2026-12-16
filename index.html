@@ -90,16 +90,16 @@ nav{background:rgba(34,25,18,.95);border-bottom:2px solid #1b130c}
 .grid>details:nth-child(5n),.grid>.card:nth-child(5n){transform:rotate(-1.1deg) translateY(12px)}
 .grid>details::before,.grid>.card::before{content:"";position:absolute;top:-10px;left:20px;width:14px;height:34px;border:3px solid #8f98a0;border-radius:8px;transform:rotate(8deg);pointer-events:none}
 .grid>details:nth-child(3n)::after{content:"";position:absolute;top:-9px;right:26px;width:64px;height:18px;background:rgba(242,194,48,.8);transform:rotate(5deg);pointer-events:none}
-.grid>details:hover,.grid>.card:hover,.grid>details[open]{transform:rotate(0) scale(1.03);z-index:6;box-shadow:0 4px 6px rgba(0,0,0,.3),0 18px 34px rgba(0,0,0,.4)}
+.grid>details[open]{transform:rotate(0) scale(1.03);z-index:6;box-shadow:0 4px 6px rgba(0,0,0,.3),0 18px 34px rgba(0,0,0,.4)}@media (hover:hover){.grid>details:hover,.grid>.card:hover{transform:rotate(0) scale(1.03);z-index:6;box-shadow:0 4px 6px rgba(0,0,0,.3),0 18px 34px rgba(0,0,0,.4)}}
 .story{background:none;border:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:6px 10px;align-items:start}
 .sheet{position:relative;background:var(--panel);padding:16px 16px 12px;margin:0 0 -6px;box-shadow:0 2px 3px rgba(0,0,0,.25),0 10px 22px rgba(0,0,0,.3);max-height:15.5em;overflow:hidden;cursor:pointer;transition:transform .25s,max-height .5s,box-shadow .25s}
 .sheet::after{content:"";position:absolute;left:0;right:0;bottom:0;height:50px;background:linear-gradient(transparent,var(--panel));pointer-events:none;transition:opacity .2s}
 .sheet:nth-child(1){transform:rotate(-1.4deg)}.sheet:nth-child(2){transform:rotate(1.1deg) translateY(10px)}.sheet:nth-child(3){transform:rotate(-.7deg)}.sheet:nth-child(4){transform:rotate(1.6deg) translateY(8px)}.sheet:nth-child(5){transform:rotate(-1.2deg)}
-.sheet:hover,.sheet.x{max-height:60em;z-index:6;transform:rotate(0) scale(1.03);box-shadow:0 4px 6px rgba(0,0,0,.3),0 18px 34px rgba(0,0,0,.4)}
-.sheet:hover::after,.sheet.x::after{opacity:0}
+.sheet.x{max-height:60em;z-index:6;transform:rotate(0) scale(1.03);box-shadow:0 4px 6px rgba(0,0,0,.3),0 18px 34px rgba(0,0,0,.4)}@media (hover:hover){.sheet:hover{max-height:60em;z-index:6;transform:rotate(0) scale(1.03);box-shadow:0 4px 6px rgba(0,0,0,.3),0 18px 34px rgba(0,0,0,.4)}}
+.sheet.x::after{opacity:0}@media (hover:hover){.sheet:hover::after{opacity:0}}
 .tag{margin:0 -6px;transition:transform .25s,box-shadow .25s;box-shadow:0 2px 3px rgba(0,0,0,.25),0 10px 20px rgba(0,0,0,.28);border-color:transparent}
 .tag:nth-child(1){transform:rotate(-3deg)}.tag:nth-child(2){transform:rotate(2deg) translateY(12px)}.tag:nth-child(3){transform:rotate(-1.5deg)}
-.tag:hover{transform:rotate(0) scale(1.08);z-index:6}
+@media (hover:hover){.tag:hover{transform:rotate(0) scale(1.08);z-index:6}}.tag.x{transform:rotate(0) scale(1.08);z-index:6}
 .steps{background:var(--panel);padding:16px;box-shadow:0 2px 3px rgba(0,0,0,.25),0 10px 22px rgba(0,0,0,.28);transform:rotate(-.7deg)}
 .cols .card{--ink:#3b3200;--mute:#6b5d1a;background:#f7e58a;transform:rotate(1.6deg)}
 @media (min-width:900px) and (min-height:560px){
@@ -126,8 +126,8 @@ nav button{padding:4px 14px}
 .story p{font-size:1em;line-height:1.5}
 .story h4{margin:2px 0}
 .story h4:first-of-type+p::first-letter{font-size:2.3em}
-.sheet:hover,.sheet.x{height:auto;min-height:100%;max-height:none;overflow:visible}
-.sheet:nth-child(n+3):hover,.sheet:nth-child(n+3).x{align-self:end}
+.sheet.x{height:auto;min-height:100%;max-height:none;overflow:visible}@media (hover:hover){.sheet:hover{height:auto;min-height:100%;max-height:none;overflow:visible}}
+.sheet:nth-child(n+3).x{align-self:end}@media (hover:hover){.sheet:nth-child(n+3):hover{align-self:end}}
 .tags{margin:4px 0 6px}
 .tag{padding:14px 8px 8px;font-size:.9em}
 .tag svg{width:5.5vh;height:5.5vh;margin:0 auto}
@@ -144,11 +144,11 @@ nav button{padding:4px 14px}
 #v svg{max-height:58vh}
 textarea{min-height:0;height:calc(100vh - 14em)}
 }
-.sheet:hover,.sheet.x{transform:rotate(0) scale(1.4);box-shadow:0 8px 12px rgba(0,0,0,.35),0 28px 50px rgba(0,0,0,.5)}
-.tag:hover{transform:rotate(0) scale(1.3)}
+.sheet.x{transform:rotate(0) scale(1.4);box-shadow:0 8px 12px rgba(0,0,0,.35),0 28px 50px rgba(0,0,0,.5)}@media (hover:hover){.sheet:hover{transform:rotate(0) scale(1.4);box-shadow:0 8px 12px rgba(0,0,0,.35),0 28px 50px rgba(0,0,0,.5)}}
+@media (hover:hover){.tag:hover{transform:rotate(0) scale(1.3)}}.tag.x{transform:rotate(0) scale(1.3)}
 .tag:nth-child(1){transform-origin:left top}.tag:nth-child(3){transform-origin:right top}
 @media (min-width:900px) and (min-height:560px){
-.sheet:nth-child(-n+2):hover,.sheet:nth-child(-n+2).x{align-self:start}
+.sheet:nth-child(-n+2).x{align-self:start}@media (hover:hover){.sheet:nth-child(-n+2):hover{align-self:start}}
 .sheet:nth-child(1){transform-origin:left top}.sheet:nth-child(2){transform-origin:right top}
 .sheet:nth-child(3),.sheet:nth-child(5){transform-origin:left bottom}.sheet:nth-child(4){transform-origin:right bottom}
 }
@@ -169,7 +169,7 @@ textarea{min-height:0;height:calc(100vh - 14em)}
 .scatter>details:nth-child(8){left:19%;top:68%;--r:-3deg}
 .scatter>details:nth-child(9){left:50%;top:70%;--r:4deg}
   .scatter>details:nth-child(10){left:76%;top:66%;--r:-3deg}
-.scatter>details:not([open]):hover{transform:rotate(0) scale(1.3);z-index:8}
+@media (hover:hover){.scatter>details:not([open]):hover{transform:rotate(0) scale(1.3);z-index:8}}
 .scatter>details[open]:nth-child(n){width:clamp(330px,42vw,620px);max-height:calc(100vh - 160px);overflow:auto;transform:rotate(0);z-index:20;box-shadow:0 10px 18px rgba(0,0,0,.4),0 34px 70px rgba(0,0,0,.55)}
 }
 :root{--desk:#80583a}
@@ -202,7 +202,7 @@ body{background-color:var(--desk);background-image:repeating-linear-gradient(90d
 .plan img{display:block;width:100%;height:auto}
 .plan.p0{transform:rotate(-1.4deg);transform-origin:left center}
 .plan.p1{transform:rotate(1.2deg) translateY(14px);transform-origin:right center}
-.plan:hover,.plan.x{transform:rotate(0) scale(1.62);z-index:10;box-shadow:0 8px 12px rgba(0,0,0,.35),0 34px 70px rgba(0,0,0,.6)}
+.plan.x{transform:rotate(0) scale(1.62);z-index:10;box-shadow:0 8px 12px rgba(0,0,0,.35),0 34px 70px rgba(0,0,0,.6)}@media (hover:hover){.plan:hover{transform:rotate(0) scale(1.62);z-index:10;box-shadow:0 8px 12px rgba(0,0,0,.35),0 34px 70px rgba(0,0,0,.6)}}
 .tp{position:absolute;top:-12px;left:6%;background:rgba(242,194,48,.9);color:#1c2733;font:700 .8em "Courier New",monospace;letter-spacing:.1em;padding:4px 14px;transform:rotate(-2deg);box-shadow:0 1px 3px rgba(0,0,0,.3)}
 .pin{position:absolute;transform:translate(-50%,-50%);pointer-events:none}
 .pin i{display:block;width:3.4em;height:3.4em;border:3px solid #c0261d;border-radius:50%;background:rgba(192,38,29,.08)}
@@ -214,10 +214,10 @@ body{background-color:var(--desk);background-image:repeating-linear-gradient(90d
 .hero2 .no{padding-right:clamp(110px,26vw,520px)}
 @media (min-width:900px) and (min-height:560px){.band{padding:.3em 0;margin:10px -30px}.tag img{max-height:7vh}.hero2 h2{font-size:2.1em}}
 .tag img{position:relative;cursor:zoom-in;transition:transform .3s,box-shadow .3s}
-.tag img:hover{transform:rotate(0) scale(3);z-index:30;box-shadow:0 14px 40px rgba(0,0,0,.65)}
-.tag:nth-child(2) img:hover{transform-origin:right center}
+@media (hover:hover){.tag img:hover{transform:rotate(0) scale(3);z-index:30;box-shadow:0 14px 40px rgba(0,0,0,.65)}}.tag img.x{transform:rotate(0) scale(3);z-index:30;box-shadow:0 14px 40px rgba(0,0,0,.65)}
+@media (hover:hover){.tag:nth-child(2) img:hover{transform-origin:right center}}.tag:nth-child(2) img.x{transform-origin:right center}
 .ph{position:relative;cursor:zoom-in;transition:transform .3s,box-shadow .3s}
-.ph:hover{transform:rotate(0) scale(2.6);z-index:30;box-shadow:0 14px 40px rgba(0,0,0,.6)}
+@media (hover:hover){.ph:hover{transform:rotate(0) scale(2.6);z-index:30;box-shadow:0 14px 40px rgba(0,0,0,.6)}}.ph.x{transform:rotate(0) scale(2.6);z-index:30;box-shadow:0 14px 40px rgba(0,0,0,.6)}
 .intro{position:fixed;inset:0;z-index:50;background:#080605;color:#f3ede3;display:flex;flex-direction:column;overflow:hidden}
 .intro::before{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 36% 55% at 80% 42%,rgba(255,178,84,.62),rgba(190,95,25,.3) 40%,transparent 72%),radial-gradient(ellipse 60% 75% at 104% 40%,rgba(130,62,20,.55),transparent 70%),radial-gradient(circle at 10% 90%,rgba(120,40,30,.28),transparent 42%)}
 .intro::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 45%,transparent 32%,rgba(0,0,0,.78));pointer-events:none}
@@ -235,11 +235,11 @@ body{background-color:var(--desk);background-image:repeating-linear-gradient(90d
 .i-form input{background:rgba(255,255,255,.08);border:1px solid #6a5642;color:#fff;padding:.75em 1em;font:inherit;font-size:clamp(14px,1.2vw,20px);min-width:min(320px,100%)}
 .i-form input::placeholder{color:#a89a89}
 .go{background:#a62323;color:#fff;border:0;padding:.8em 1.8em;font-weight:700;font-size:clamp(14px,1.2vw,20px);letter-spacing:.12em;text-transform:uppercase}
-.go:hover{background:#c22b2b}
+@media (hover:hover){.go:hover{background:#c22b2b}}
 .fic{font-size:12.5px;color:#a89a89;margin:16px 0 0;max-width:50em}
 @media (prefers-reduced-motion:no-preference){.intro::before{animation:lamp 6s infinite}@keyframes lamp{0%,100%{opacity:1}46%{opacity:.94}50%{opacity:.8}54%{opacity:.97}}}
 .qr{position:absolute;right:clamp(16px,3vw,56px);bottom:clamp(16px,4vh,48px);z-index:3;width:clamp(120px,11vw,190px);background:#f4efe1;padding:10px 10px 8px;transform:rotate(3deg);transform-origin:right bottom;box-shadow:0 4px 8px rgba(0,0,0,.5),0 16px 36px rgba(0,0,0,.6);cursor:zoom-in;transition:transform .3s}
-.qr:hover{transform:rotate(0) scale(2.3)}
+@media (hover:hover){.qr:hover{transform:rotate(0) scale(2.3)}}
 .qrsvg{display:block;width:100%;height:auto}
 .qr span{display:block;text-align:center;font:700 10px "Courier New",monospace;letter-spacing:.14em;color:#1c2733;margin-top:6px}
 @media (max-width:700px){.qr{display:none}}
@@ -332,8 +332,8 @@ body{background-color:var(--desk);background-image:repeating-linear-gradient(90d
 .seal .sl-p{background:none;border:1px solid #bbb;color:#1a1a1a;border-radius:6px;padding:8px 12px;cursor:pointer;font:inherit}
 .seal .sl-m,.seal .sl-h{font-size:.9em;color:#555}
 .plan.lk{cursor:default}
-.plan.p0.lk:hover{transform:rotate(-1.4deg)}
-.plan.p1.lk:hover{transform:rotate(1.2deg) translateY(14px)}
+@media (hover:hover){.plan.p0.lk:hover{transform:rotate(-1.4deg)}}
+@media (hover:hover){.plan.p1.lk:hover{transform:rotate(1.2deg) translateY(14px)}}
 .cvt{display:flex;gap:8px;margin:2px 0 12px}
 .cvt button{border:1px solid var(--line);border-radius:999px;padding:6px 16px;background:var(--panel);color:var(--ink);font:inherit;cursor:pointer}
 .cvt button[aria-pressed=true]{background:var(--blue);color:#fff;border-color:var(--blue)}
@@ -372,12 +372,18 @@ nav button.al-pulse{animation:alPulse .9s ease-in-out infinite;position:relative
 @media (prefers-reduced-motion:reduce){nav button.al-pulse{animation:none;background:#f2c230;color:#2a2200;outline:2px solid #f2c230}}
 .qr{text-decoration:none;color:inherit;cursor:pointer}
 #v .card.rules{transition:transform .28s ease,box-shadow .28s ease;transform-origin:100% 100%;position:relative;outline:none}
-#v .card.rules:hover,#v .card.rules:focus{transform:scale(1.35) rotate(0deg);z-index:20;box-shadow:0 10px 18px rgba(0,0,0,.4),0 30px 60px rgba(0,0,0,.5)}
+@media (hover:hover){#v .card.rules:hover{transform:scale(1.35) rotate(0deg);z-index:20;box-shadow:0 10px 18px rgba(0,0,0,.4),0 30px 60px rgba(0,0,0,.5)}}#v .card.rules.x{transform:scale(1.35) rotate(0deg);z-index:20;box-shadow:0 10px 18px rgba(0,0,0,.4),0 30px 60px rgba(0,0,0,.5)}
 @media (prefers-reduced-motion:reduce){#v .card.rules{transition:none}}
 @media (max-width:700px){
  nav .in{flex-wrap:wrap;overflow:visible;gap:5px;padding:6px 8px;justify-content:center}
  nav button{flex:0 1 auto;font-size:12px;padding:5px 9px;line-height:1.2;white-space:nowrap;margin-left:0}
  .al-w{top:auto;bottom:12px}
+}
+@media (max-width:700px){
+ .conf{position:static;display:inline-block;margin:0 0 8px;transform:rotate(-3deg);font-size:13px}
+ .hero2 .no{padding-right:0}
+ .band{font-size:10.5px;letter-spacing:.1em}
+ .band .b2{display:none}
 }
 </style>
 </head>
@@ -643,7 +649,7 @@ function depLock(v){
  $("#bd").onclick=()=>{if(nz($("#ad").value)==="verdade"){S.dep=true;render()}else $("#md").textContent="Resposta errada."};
  $("#hd").onclick=()=>{const n=nh();if(n<3){S.hd.push("dp"+(n+1));S.hints++;save()}showH()}}
 function casoTab(v){
- v.innerHTML=`<div class="hero2"><span class="conf">CONFIDENCIAL</span><div class="no">PROCESSO N.º 26/10 · BIOLOGIA</div><h2>O Relicário de 1949</h2><p style="margin:0;color:var(--mute)">Escola Secundária Elmano Sadino · LABUTES</p><div class="band">LABORATÓRIO DE BIOLOGIA · NÃO ULTRAPASSAR · LABORATÓRIO DE BIOLOGIA · NÃO ULTRAPASSAR</div><div class="chips"><span class="chip">Detetado: 27 de outubro, 08h30</span><span class="chip">Local: Laboratório, Piso 0</span><span class="chip">Valor: histórico e científico</span></div></div>
+ v.innerHTML=`<div class="hero2"><span class="conf">CONFIDENCIAL</span><div class="no">PROCESSO N.º 26/10 · BIOLOGIA</div><h2>O Relicário de 1949</h2><p style="margin:0;color:var(--mute)">Escola Secundária Elmano Sadino · LABUTES</p><div class="band">LABORATÓRIO DE BIOLOGIA · NÃO ULTRAPASSAR<span class="b2"> · LABORATÓRIO DE BIOLOGIA · NÃO ULTRAPASSAR</span></div><div class="chips"><span class="chip">Detetado: 27 de outubro, 08h30</span><span class="chip">Local: Laboratório, Piso 0</span><span class="chip">Valor: histórico e científico</span></div></div>
  <div class="cols"><div><h3>A história</h3><div class="story">
 <section class="sheet"><h4>Um liceu com história</h4><p>O edifício histórico da Escola Secundária Elmano Sadino (inaugurado a 30 de abril de 1949 como Liceu Nacional de LABUTES) prepara-se para entrar em obras profundas de requalificação em janeiro. Uns dias antes deste incidente, com a notícia da empreitada, os vários grupos disciplinares começaram a encaixotar materiais e o grupo de Ciências partilhou com os colegas fotografias do valioso acervo guardado no Laboratório de Biologia, no Piso 0.</p>
 </section><section class="sheet"><h4>26 de outubro</h4><p>Na manhã de 26 de outubro (o 1.º de 2 dias de interrupção letiva para a realização de reuniões intercalares), os professores de Biologia estiveram no laboratório a catalogar o espólio. A meio da tarde (15h00–16h30), realizou-se nesse laboratório a reunião do Conselho de Turma (CT) do 12.º A, após solicitação de troca de sala, por parte do Diretor de Turma, Prof. Hugo S.</p>
@@ -655,7 +661,7 @@ function casoTab(v){
  <div class="tag"><img src="${IMG.mo}" alt="Monocular de latão"><b>BIO-1949-02</b>Monocular de latão Carl Zeiss<br><span class="st x">DESAPARECIDO</span></div>
  </div>
  <h3>A tua missão</h3><ol class="steps"><li><span>Resolve o enigma para abrir os depoimentos. Cada nome só abre depois de resolveres uma questão.</span></li><li><span>Resolve o enigma para abrir os envelopes e confronta as versões de cada pessoa.</span></li><li><span>Com todos os envelopes abertos, acusa o culpado e justifica com 3 provas.</span></li></ol>
- <h3>Regras do detetive</h3><div class="card rules" tabindex="0" title="Passa o rato por cima para ampliar"><ul><li>Oportunidade, motivo, conhecimento e prova material são coisas diferentes.</li><li>Ter oportunidade não prova autoria. Ninguém é culpado ou inocente só por ser professor.</li><li>Profissão, interesse científico ou passado não são prova de culpa.</li><li>Não há câmaras nem testemunhas além das que estão no dossier.</li></ul></div>
+ <h3>Regras do detetive</h3><div class="card rules" tabindex="0" title="Passa o rato por cima ou toca para ampliar"><ul><li>Oportunidade, motivo, conhecimento e prova material são coisas diferentes.</li><li>Ter oportunidade não prova autoria. Ninguém é culpado ou inocente só por ser professor.</li><li>Profissão, interesse científico ou passado não são prova de culpa.</li><li>Não há câmaras nem testemunhas além das que estão no dossier.</li></ul></div>
  <button class="btn" id="gd">Começar pelos depoimentos</button></div></div>`;
  $("#gd").onclick=()=>{S.tab="dep";render();scrollTo(0,0)};
  document.querySelectorAll(".sheet").forEach(s=>s.onclick=()=>s.classList.toggle("x"));
@@ -834,6 +840,8 @@ function checkNew(){
  nw.forEach(k=>{if(ntab(k)!==S.tab)S.nt.push(k);else PLS[S.tab]=Date.now()+7000});
  save();toast(nw)}
 function render(){if(S.started&&S.nt)S.nt=S.nt.filter(k=>ntab(k)!==S.tab);checkNew();render0();clearTimeout(window.__plT);window.__plT=setTimeout(()=>document.querySelectorAll("nav .al-pulse").forEach(b=>{if(!(S.nt||[]).some(x=>ntab(x)===b.dataset.t))b.classList.remove("al-pulse")}),7200)}
+document.addEventListener("click",e=>{const T=[".tag img",".tag",".ph","#v .card.rules"];const sel=T.join(",");const hit=e.target.closest(sel);document.querySelectorAll(T.map(s=>s+".x").join(",")).forEach(x=>{if(x!==hit)x.classList.remove("x")});if(hit)hit.classList.toggle("x")});
+document.addEventListener("keydown",e=>{if((e.key==="Enter"||e.key===" ")&&e.target.matches&&e.target.matches("#v .card.rules")){e.preventDefault();e.target.classList.toggle("x")}});
 function render0(){
  const a=$("#app");
  if(!S.started){a.innerHTML=`<div class="intro"><svg width="0" height="0" style="position:absolute"><filter id="rough"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" result="n"/><feColorMatrix in="n" type="matrix" values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 -3.2 2.35" result="m"/><feComposite in="SourceGraphic" in2="m" operator="in"/></filter></svg>
@@ -850,7 +858,7 @@ function render0(){
  if(S.tab==="caso")casoTab(v);if(false)v.innerHTML=`<h2>O caso</h2><div class="card"><p>Antes das obras de janeiro, a escola cataloga e acondiciona materiais antigos. No Laboratório de Biologia, duas peças do espólio de 1949 desaparecem a 26 de outubro. O desaparecimento é detetado a 27 de outubro, às 08h30, pelo Prof. Carlos B.</p>
  <ul><li><b>BIO-1949-01</b> Amonite piritizada da Arrábida</li><li><b>BIO-1949-02</b> Monocular de latão Carl Zeiss</li><li><b>BIO-1949-03</b> Arca de mogno (não foi furtada)</li></ul>
  <p class="note">O valor é histórico e científico. Não existe avaliação comercial formal.</p></div>
- <h3>Regras do detetive</h3><div class="card rules" tabindex="0" title="Passa o rato por cima para ampliar"><ul><li>Oportunidade, motivo, conhecimento e prova material são coisas diferentes.</li><li>Ter oportunidade não prova autoria. Ninguém é culpado ou inocente só por ser professor.</li><li>Profissão, interesse científico ou passado não são prova de culpa.</li><li>Não há câmaras nem testemunhas além das que estão no dossier.</li></ul></div>`;
+ <h3>Regras do detetive</h3><div class="card rules" tabindex="0" title="Passa o rato por cima ou toca para ampliar"><ul><li>Oportunidade, motivo, conhecimento e prova material são coisas diferentes.</li><li>Ter oportunidade não prova autoria. Ninguém é culpado ou inocente só por ser professor.</li><li>Profissão, interesse científico ou passado não são prova de culpa.</li><li>Não há câmaras nem testemunhas além das que estão no dossier.</li></ul></div>`;
  if(S.tab==="cron"&&!S.cron)cronLock(v);else if(S.tab==="cron")cronView(v);
  if(S.tab==="dep"&&!S.dep)depLock(v);else if(S.tab==="dep")v.innerHTML=`<h2>Depoimentos</h2><div class="grid scatter">`+SUSPECTS.filter(depShow).map(s=>!S.dg.includes(s.id)?dgLock(s):`<details${S.od===s.id?" open":""}><summary>${avImg(s.id)}${s.n}</summary><div class="b"><p class="note">${s.r}</p>${s.id==="hugo"&&!S.d2.includes(s.id)?d2Block(s.id):`<p><b>Versão:</b> ${s.t}</p>`}${dqBlock(s.id)}</div></details>`).join("")+`</div><p class="note">Resumos do dossier. Vão surgindo novos depoimentos à medida que a investigação avança.</p>`;
  if(S.tab==="env"&&!S.env)envLock(v);else if(S.tab==="env")envTab(v);
