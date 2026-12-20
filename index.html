@@ -744,8 +744,8 @@ const TL = [
  ["14h50","Celeste sai para um café e António fica sozinho no laboratório cerca de 5 minutos."],
  ["15h00–16h30","Reunião do 12.º A (Laboratório de Biologia). Hugo entra por volta das 15h05."],
  ["16h00","Célia abandona a reunião do 12.º A."],
- ["Durante a reunião","Carlos sai cerca de 5 minutos e Hugo fica sozinho. Depois Hugo sai cerca de 5 minutos para uma chamada e Carlos fica sozinho."],
- ["16h30","Terminam as reuniões."],
+ ["16h30","Termina a reunião e saem todos os presentes, menos o Hugo e o Carlos. Carlos ausenta-se por 5 minutos e regressa."],
+ ["16h45/16h50","Hugo e Carlos saem do Laboratório. Antes de saírem, Hugo ausenta-se uns minutos para atender uma chamada telefónica."],
  ["17h15","Miguel volta ao laboratório com a chave, apanha o livro e sai."],
  ["27 out, 08h30","O Prof. Carlos B. descobre a vitrine aberta e as duas peças em falta."]
 ];
@@ -755,10 +755,9 @@ const TL2=[
  ["14h50","Celeste sai para um café e António fica sozinho no laboratório cerca de 5 minutos. Diogo entra na escola.","a"],
  ["15h00–16h30","Reuniões do 12.º A (Laboratório de Biologia) e do 7.º G (Sala 56). Hugo entra por volta das 15h05.","a"],
  ["16h00","Célia abandona a reunião do 12.º A.",""],
- ["Durante a reunião","Carlos sai cerca de 5 minutos e Hugo fica sozinho; é então que um frasco de ácido cai e se parte, e Hugo esconde os cacos no lixo. Depois Hugo sai cerca de 5 minutos para uma chamada e Carlos fica sozinho.","a"],
- ["16h30","Terminam as reuniões.",""],
+ ["16h30","Termina a reunião e saem todos os presentes, menos o Hugo e o Carlos. Carlos ausenta-se por 5 minutos e regressa. Hugo, sozinho, deixa cair um frasco de ácido e esconde os cacos no lixo.","a"],
  ["16h35","Diogo no PBX. É mandado procurar o DT do 7.º G na Sala de Professores.","n"],
- ["16h45–16h50","Hugo e Carlos saem do laboratório e veem Diogo a descer do Piso 1 para o Piso 0.","n"],
+ ["16h45/16h50","Hugo e Carlos saem do Laboratório. Antes de saírem, Hugo ausenta-se uns minutos para atender uma chamada telefónica. Cruzam-se com Diogo, que desce do Piso 1 para o Piso 0.","a"],
  ["17h00","Dona Carmo vê Diogo sair pelo portão principal. António diz estar sozinho na Direção até às 18h00.","n"],
  ["17h15","Miguel volta ao laboratório com a chave, apanha o livro e sai.",""],
  ["27 out, 08h30","O Prof. Carlos B. descobre a vitrine aberta e as duas peças em falta.",""]
@@ -766,7 +765,7 @@ const TL2=[
 function cronView(v){
  const all=S.open.length>=ENV.length,atu=S.cv==="atu";
  const tag=f=>f==="n"?'<span class="tg n">NOVO</span>':f==="a"?'<span class="tg a">ATUALIZADO</span>':"";
- const note='<p class="note">Atenção: Hugo diz ter ficado até às 16h50 e Carlos fala em 16h45. As ausências individuais durante a reunião também devem ser confrontadas.</p>';
+ const note='<p class="note">Atenção: Hugo diz ter ficado até às 16h50 e Carlos fala em 16h45. As ausências individuais depois da reunião também devem ser confrontadas.</p>';
  let body;
  if(atu&&!all)body=`<div class="card"><b>Trancada</b><p>A cronologia atualizada abre quando tiveres aberto todos os envelopes (${S.open.length}/${ENV.length}).</p></div>`;
  else if(atu)body=`<p class="note">NOVO: acrescentado pelos envelopes. ATUALIZADO: entrada completada com o que descobriste.</p><div class="tl">${TL2.map(([h,t,f])=>`<p><b>${h}</b>${tag(f)}<br>${t}</p>`).join("")}</div>${note}`;
@@ -856,6 +855,7 @@ function checkNew(){
  nw.forEach(k=>{if(ntab(k)!==S.tab)S.nt.push(k);else PLS[S.tab]=Date.now()+7000});
  save();toast(nw)}
 function render(){if(S.started&&S.nt)S.nt=S.nt.filter(k=>ntab(k)!==S.tab);checkNew();render0();clearTimeout(window.__plT);window.__plT=setTimeout(()=>document.querySelectorAll("nav .al-pulse").forEach(b=>{if(!(S.nt||[]).some(x=>ntab(x)===b.dataset.t))b.classList.remove("al-pulse")}),7200)}
+document.addEventListener("keydown",e=>{if(e.key!=="Enter"||e.isComposing)return;const i=e.target;if(!i||i.tagName!=="INPUT"||i.onkeydown)return;const b=i.parentElement&&i.parentElement.querySelector("button.btn");if(b){e.preventDefault();b.click()}});
 function fitX(el){const vw=document.documentElement.clientWidth,m=8;el.style.transition="none";el.style.scale="";el.style.translate="";let r=el.getBoundingClientRect();if(r.width>vw-2*m){el.style.scale=(vw-2*m)/r.width;r=el.getBoundingClientRect()}let dx=0;if(r.left<m)dx=m-r.left;else if(r.right>vw-m)dx=vw-m-r.right;if(dx)el.style.translate=dx+"px 0";void el.offsetWidth;el.style.transition=""}
 document.addEventListener("click",e=>{const T=[".tag img",".tag",".ph","#v .card.rules"];const sel=T.join(",");const hit=e.target.closest(sel);document.querySelectorAll(T.map(s=>s+".x").join(",")).forEach(x=>{if(x!==hit){x.classList.remove("x");x.style.scale="";x.style.translate=""}});if(hit){hit.classList.toggle("x");if(hit.classList.contains("x"))requestAnimationFrame(()=>requestAnimationFrame(()=>fitX(hit)));else{hit.style.scale="";hit.style.translate=""}}});
 document.addEventListener("keydown",e=>{if((e.key==="Enter"||e.key===" ")&&e.target.matches&&e.target.matches("#v .card.rules")){e.preventDefault();e.target.classList.toggle("x")}});
