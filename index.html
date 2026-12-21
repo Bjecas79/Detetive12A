@@ -547,7 +547,7 @@ const DQ={
 function dqBlock(id){return"";const q=DQ[id];if(!q)return"";const st="padding:8px;border:1px solid var(--line);border-radius:6px;background:var(--panel);color:var(--ink);font:inherit;flex:1;min-width:140px";
  return `<div style="border-top:1px dashed var(--line);margin-top:10px;padding-top:10px"><b>Pergunta de investigação</b><p>${q.q}</p>`+(S.dq.includes(id)?`<p class="good"><b>Resolvido: ${q.s}</b></p>`:`<div style="display:flex;gap:8px;flex-wrap:wrap"><input id="q${id}" aria-label="Resposta" style="${st}"><button class="btn" data-q="${id}">Responder</button></div><p class="note" id="r${id}"></p>`)+`</div>`}
 const DG={
- hugo2:{q:"Educação Física. Quantos jogadores de cada equipa estão em campo num jogo de voleibol? (algarismos)",a:["6","seis"],h:"Três na frente e três atrás."},
+ hugo2:{q:"Educação Física. Num jogo de voleibol, qual o único momento em que, com algumas condições, posso tocar a bola no espaço do campo adversário?",a:["bloco","obloco","umbloco"],h:"É uma ação defensiva feita junto à rede."},
  diogo:{q:"Geologia. Em que período geológico se extinguiram as amonites e os dinossauros?",a:["cretacico","cretaceo","periodocretacico"],h:"Vem logo a seguir ao Jurássico."},
  hugo:{q:"Desporto. Em que país foi inventado o padel?",a:["mexico"],h:"Fica a sul dos EUA."},
  antonio:{q:"Informática. Quando se faz input() em Python, que tipo de variável recolhes?",a:["string","str","umastring","texto"],h:"O que escreves no teclado chega sempre em formato de texto."},
